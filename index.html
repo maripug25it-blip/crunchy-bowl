@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crunchy Bowl</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff4e8;
+    color: #4b2b20;
+}
+
+header {
+    background: #603b2b;
+    color: white;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    margin: 0;
+}
+
+nav button {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.slide {
+    display: none;
+    min-height: 65vh;
+    padding: 45px 25px;
+    text-align: center;
+}
+
+.slide.active {
+    display: block;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+.action {
+    background: #75452f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 25px;
+    margin: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.action:hover {
+    background: #9b6748;
+}
+ .topping-title{
+    text-align: center;
+    color: #603b29;
+font-family: "Great Vibes", cursive;
+    font-size: 48px;
+    margin: 30px 0;
+}
+.card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fffaf2;
+    padding: 20px;
+    margin: 15px;
+    width: 230px;
+    min-height: 280px;
+    border: 2px solid #e8d5bd;
+    border-radius: 22px;
+    box-shadow: 0 5px 15px #5b38251a;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px #5b382533;
+}
+
+.card img {
+    width: 170px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+.card h2 {
+    color: #603b29;
+    font-family: Georgia, serif;
+}
+
+.card p {
+    color: #8b5e3c;
+    font-weight: bold;
+}
+
+.card button {
+    margin-top: 10px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #70452f;
+    color: white;
+    cursor: pointer;
+}
+
+input, select {
+    display: block;
+    margin: 15px auto;
+    padding: 13px;
+    width: 280px;
+    max-width: 90%;
+    border: 1px solid #b99a83;
+    border-radius: 7px;
+}
+.cart-box {
+    background: #fff8ed;
+    padding: 30px;
+    margin: 25px auto;
+    max-width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(80,40,20,0.15);
+    text-align: center;
+}
+
+.cart-summary {
+    background: #f3e3d0;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+}
+
+.cart-box h2 {
+    color: #6b351d;
+}
+
+.cart-box p {
+    font-size: 17px;
+    color: #70452e;
+}
+#navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🍦 CRUNCHY BOWL</h2>
+    <nav>
+        <button onclick="showSlide('home')">Home</button>
+        <button onclick="showSlide('shop')">Shop</button>
+        <button onclick="showSlide('cart')">Cart</button>
+    </nav>
+</header>
+
+<section id="home" class="slide active">
+ <h1 class="topping-title">Welcome to Crunchy Bowl!</h1>  
+    <h2>Happiness in Every Scoop 🍨</h2>
+    <p>Discover your favourite ice cream flavours.</p>
+    <button class="action" onclick="showSlide('shop')">Start Shopping →</button>
+</section>
+
+<section id="shop" class="slide">
+    <h1 class="topping-title">Our Ice Creams 🍦</h1>
+
+    <div class="card">
+       <img src="crunchy_bowl_vanilla.png" width="150"> 
+        <h2>🍦 Vanilla</h2>
+        <p>₹80</p>
+        <button class="action" onclick="addToCart('Vanilla',80)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="crunchy_bowl_chocolate.png" alt="Chocolate Ice Cream" width="150">
+        <h2>🍫 Chocolate</h2>
+        <p>₹100</p>
+        <button class="action" onclick="addToCart('Chocolate',100)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="crunchy_bowl_butterscotch.png" alt="Butterscotch Ice Cream" width="150">
+        <h2>🍯 Butterscotch</h2>
+        <p>₹90</p>
+        <button class="action" onclick="addToCart('Butterscotch',90)">Add to Cart</button>
+    </div>
+</div>
+<div style="text-align:center; margin-top:30px;">
+    <button class="action" onclick="showSlide('toppings')">Choose Toppings →</button>
+</div>
+</section>
+
+<section id="toppings" class="slide">
+<h1 class="topping-title">Choose Your Toppings 🍒</h1>
+
+    <div class="card">
+    <img src="honey.png" width="150">   
+        <h2>Honey</h2>
+        <p>₹20</p>
+       <button class="action" onclick="addToCart('Honey',20)">Add</button>
+    </div>
+
+    <div class="card">
+     <img src="chocolate_chips.png" width="150">   
+        <h2>Chocolate Chips</h2>
+        <p>₹25</p>
+        <button class="action" onclick="addToCart('Chocolate Chips',25)">Add</button>
+    </div>
+
+    <div class="card">
+     <img src="chocolate_syrup.png" width="150">   
+        <h2>Chocolate Syrup</h2>
+        <p>₹15</p>
+        <button class="action" onclick="addToCart('Chocolate Syrup',15)">Add</button>
+    </div>
+</section>
+<section id="cart" class="slide">
+<h1 class="topping-title">🛍️ Your Shopping Cart</h1>
+    <p>Your favourite scoops are waiting!</p>
+
+    <div class="cart-box">
+        <h2>🍨 My Order</h2>
+
+        <div id="cartItems">
+            Your cart is empty.
+        </div>
+
+        <div class="cart-summary">
+            <h2>Order Summary</h2>
+            <p>Subtotal: <span id="total">₹0</span></p>
+            <p>Delivery: <span>FREE</span></p>
+            <hr>
+            <h2>Thank you for choosing Crunchy Bowl!</h2>
+        </div>
+
+        <button class="action" onclick="showSlide('customer')">
+            Proceed to Checkout →
+        </button>
+       <button class="action" onclick="clearCart()">
+    🗑️ Clear Cart
+</button> 
+    </div>
+</section>
+   
+<section id="customer" class="slide">
+    <h1 class="topping-title">Customer Details</h1>
+    <input id="customerName" placeholder="Enter your name">
+    <input id="customerPhone" placeholder="Enter phone number">
+    <input id="customerAddress" placeholder="Enter your address">
+    <button class="action" onclick="saveCustomer()">Continue →</button>
+</section>
+
+<section id="payment" class="slide">
+  <h1 class="topping-title">Payment 💳</h1>  
+    <p>Choose your payment method</p>
+    <select id="paymentMethod">
+        <option value="UPI">UPI Payment</option>
+        <option value="Cash">Cash on Delivery</option>
+    </select>
+    <button class="action" onclick="showPayment()">Continue →</button>
+</section>
+
+<section id="qr" class="slide">
+    <h1 class="topping-title">Scan & Pay 📱</h1>
+
+    <div style="text-align:center; margin-top:40px;">
+        <img src="payment_qr.jpeg"
+             alt="Payment QR Code"
+             width="220"
+             style="display:block; margin:0 auto 25px;">
+
+        <button class="action" onclick="confirmOrder()">
+            I have completed payment
+        </button>
+    </div>
+</section>
+
+<section id="confirmation" class="slide">
+    <div style="text-align:center; padding:40px 20px;">
+
+        <h1 class="topping-title">🎉 Order Confirmed!</h1>
+
+        <h2 style="color:#603b29;">
+            Thank You for Choosing Crunchy Bowl!
+        </h2>
+
+        <p style="font-size:18px; color:#8b5e3c;">
+            Your delicious ice cream is getting ready! 🍦
+        </p>
+
+        <h2 style="color:#70452f;">
+            Have a Sweet Day! ❤️
+        </h2>
+
+        <button class="action" onclick="showSlide('home')">
+            Back to Home 🏠
+        </button>
+
+    </div>
+</section>
+
+<section id="admin" class="slide">
+    <h1>Admin Dashboard</h1>
+    <h2 id="adminOrders">Total Orders: 0</h2>
+    <h2 id="adminSales">Total Sales: ₹0</h2>
+</section>
+
+<div id="navigation">
+    <button id="backBtn" class="action" onclick="goBack()">← Back</button>
+    <button id="nextBtn" class="action" onclick="goNext()">Next →</button>
+</div>   
+
+<footer>© 2026 Crunchy Bowl</footer>
+
+<script>
+const slides = [
+    "home", "shop", "toppings", "cart",
+    "customer", "payment", "qr", "confirmation"
+];
+
+let currentSlide = 0;
+let cart = [];
+let orderCount = 0;
+let totalSales = 0;
+
+function showSlide(id) {
+    const index = slides.indexOf(id);
+    if (index === -1) return;
+
+    currentSlide = index;
+
+    document.querySelectorAll(".slide").forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    updateNavigation();
+}
+
+function updateNavigation() {
+    document.getElementById("backBtn").style.display =
+        currentSlide === 0 ? "none" : "inline-block";
+
+    document.getElementById("nextBtn").style.display =
+        currentSlide === 0 || currentSlide === slides.length - 1
+        ? "none" : "inline-block";
+}
+function goNext() {
+    if (currentSlide < slides.length - 1) {
+        showSlide(slides[currentSlide + 1]);
+    }
+}
+function goBack() {
+    if (currentSlide > 0) {
+        showSlide(slides[currentSlide - 1]);
+    }
+}
+
+function addToCart(name, price) {
+    const existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({name, price, quantity: 1});
+    }
+
+    updateCart();
+}
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
+function updateCart() {
+    const area = document.getElementById("cartItems");
+
+    if (cart.length === 0) {
+        area.innerHTML = "Your cart is empty.";
+    } else {
+        area.innerHTML = cart.map((item, index) => `
+            <div class="cart-item">
+                <h3>${item.name}</h3>
+                <p>Price: ₹${item.price}</p>
+                <button onclick="changeQuantity(${index}, -1)">−</button>
+                <span>${item.quantity}</span>
+                <button onclick="changeQuantity(${index}, 1)">+</button>
+                <button onclick="removeItem(${index})">Remove</button>
+            </div>
+        `).join("");
+    }
+
+    const total = cart.reduce((sum, item) =>
+        sum + item.price * item.quantity, 0);
+
+    document.getElementById("total").textContent = "₹" + total;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+function clearCart() {
+    cart = [];
+    updateCart();
+}
+function saveCustomer() {
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+
+    if (!name || !phone || !address) {
+        alert("Please fill all customer details.");
+        return;
+    }
+
+    showSlide("payment");
+}
+
+function showPayment() {
+    const method = document.getElementById("paymentMethod").value;
+
+    if (method === "UPI") {
+        showSlide("qr");
+    } else {
+        confirmOrder();
+    }
+}
+
+function confirmOrder() {
+    orderCount++;
+    totalSales += cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+);
+
+    document.getElementById("adminOrders").textContent =
+        "Total Orders: " + orderCount;
+
+    document.getElementById("adminSales").textContent =
+        "Total Sales: ₹" + totalSales;
+
+    showSlide("confirmation");
+}
+console.log("Crunchy Bowl JavaScript Working");
+updateNavigation();
+</script>
+
+</body>
+</html>
