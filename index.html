@@ -385,6 +385,7 @@ function addToCart(name, price) {
         existingItem.quantity++;
     } else {
         cart.push({name, price, quantity: 1});
+      showPopup(name, price);  
     }
 
     updateCart();
@@ -469,6 +470,30 @@ function confirmOrder() {
 }
 console.log("Crunchy Bowl JavaScript Working");
 updateNavigation();
+function showPopup(name, price) {
+    const message = document.createElement("div");
+    message.innerHTML = "✨ Yayyy! Added to Cart! 🍦";
+    message.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #5b3525;
+        color: white;
+        padding: 18px 30px;
+        border-radius: 30px;
+        font-size: 17px;
+        font-weight: bold;
+        z-index: 9999;
+        box-shadow: 0 5px 20px #999;
+    `;
+
+    document.body.appendChild(message);
+
+    setTimeout(() => {
+        message.remove();
+    }, 2000);
+}
 </script>
 
 </body>
